@@ -96,3 +96,28 @@ body.schedule-page {
   border: 0;
   background: transparent;
 }
+
+
+/* 手機版作品標題排列 */
+@media (max-width: 639px) {
+  .work-title-row-echora {
+    flex-wrap: nowrap;
+  }
+
+  .work-title-row-echora h3 {
+    white-space: nowrap;
+    font-size: clamp(14px, 4.5vw, 18px);
+  }
+}
+
+
+/* 縮短首頁與歷程區塊之間的留白 */
+#origins {
+  margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  #origins {
+    margin-top: 1.5rem;
+  }
+}
