@@ -33,6 +33,13 @@ body {
       white-space: nowrap;
     }
 
+@media (max-width: 639px) {
+  .history-title-lead {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
     @media (min-width: 640px) {
       .history-lead {
         font-size: inherit;
@@ -111,8 +118,13 @@ body.schedule-page {
 }
 
 
+
 /* 縮短首頁與歷程區塊之間的留白 */
 #origins {
+  margin-top: 1rem;
+}
+
+#discography {
   margin-top: 1rem;
 }
 
@@ -120,4 +132,9 @@ body.schedule-page {
   #origins {
     margin-top: 1.5rem;
   }
+
+  #discography {
+    margin-top: 1.5rem;
+  }
 }
+
