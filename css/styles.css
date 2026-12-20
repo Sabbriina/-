@@ -138,3 +138,62 @@ body.schedule-page {
   }
 }
 
+@media (min-width: 640px) {
+  .history-title-lead {
+    display: block;
+  }
+
+  #origins article:nth-of-type(2) p .history-lead + .keep-phrase ~ .keep-phrase {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) {
+  #origins article:nth-of-type(2) p .history-lead + .keep-phrase {
+    display: block;
+  }
+}
+
+.desktop-only-break {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .desktop-only-break {
+    display: block;
+  }
+
+  .history-song-line {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
+
+.desktop-only-break { display: none; }
+.history-song-line { white-space: normal; }
+.desktop-keep-line { display: inline; }
+@media (min-width: 640px) {
+  .desktop-only-break { display: block; }
+  .history-song-line { display: inline-block; white-space: nowrap; }
+  .desktop-keep-line { white-space: nowrap; }
+}
+.desktop-keep-line { white-space: normal; }
+@media (min-width: 1024px) {
+  #origins article h3 {
+    text-wrap: balance;
+  }
+
+  #origins article p {
+    text-wrap: pretty;
+  }
+
+  #origins article p .keep-phrase {
+    white-space: nowrap;
+  }
+
+  #origins article p .desktop-keep-line {
+    white-space: nowrap;
+  }
+}
