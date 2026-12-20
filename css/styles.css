@@ -197,3 +197,35 @@ body.schedule-page {
     white-space: nowrap;
   }
 }
+
+@media (min-width: 400px) and (max-width: 639px) {
+  body {
+    width: 390px;
+    margin: 0;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%) scale(1.1026);
+    transform-origin: top center;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #origins article h3 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  #origins article p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 400px) and (max-width: 639px) {
+  footer {
+    width: 90.7vw;
+    max-width: none;
+    margin-left: calc(195px - 45.35vw);
+    box-sizing: border-box;
+  }
+}
