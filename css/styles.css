@@ -191,6 +191,10 @@ body.schedule-page {
     display: block;
   }
 
+  #origins article .history-lead {
+    white-space: nowrap;
+  }
+
   #origins article:nth-of-type(2) p .history-song-line {
     white-space: nowrap;
   }
