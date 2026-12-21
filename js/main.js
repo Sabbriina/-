@@ -79,7 +79,7 @@ document.addEventListener('click',function(event){
 });
 })();
 
-// 開啟與關閉「詳細資訊」彈出視窗
+    // 開啟與關閉「詳細資訊」彈出視窗
     function openBioModal() {
       const modal = document.getElementById('bio-modal');
       if (!modal) return;
