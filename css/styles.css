@@ -22,13 +22,11 @@ body {
   height: auto;
 }
 
-/* 不拆開日期、歌名等短語 */
 .keep-phrase {
   display: inline-block;
   white-space: nowrap;
 }
-
-/* 歷程段落開頭與較長詞組 */
+  
 .history-lead {
   font-size: inherit;
 }
@@ -38,7 +36,6 @@ body {
   white-space: nowrap;
 }
 
-/* 手機版歷程標題維持一行 */
 @media (max-width: 639px) {
   .history-title-lead {
     display: inline-block;
@@ -46,7 +43,7 @@ body {
   }
 }
 
-/* 圖片相框與已載入照片 */
+/* 照片 */
 .zine-photo-frame {
   position: relative;
   overflow: hidden;
@@ -106,6 +103,25 @@ body.schedule-page {
   background: transparent;
 }
 
+/* 內文超連結加上底線和主題色，清楚標示可點擊文字 */
+.text-muted a[href] {
+  color: #232726;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 39, 38, 0.45);
+  text-underline-offset: 2px;
+}
+
+/* 歷年單曲的 MV 連結使用相同的珊瑚紅底線標示 */
+.song-mv-link {
+  color: #232726;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 39, 38, 0.45);
+  text-underline-offset: 2px;
+}
+
+.song-mv-link:hover {
+  color: #2E7D7B;
+}
 
 /* 手機版作品標題排列 */
 @media (max-width: 639px) {
@@ -245,6 +261,18 @@ body.schedule-page {
 }
 
 /* 手機版 footer 色塊寬度 */
+@media (max-width: 639px) {
+  html {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
 @media (min-width: 400px) and (max-width: 639px) {
   footer {
     width: 90.7vw;
@@ -254,22 +282,57 @@ body.schedule-page {
   }
 }
 
-/* 2023 年單曲段落：手機版歌名同行，前後分行 */
-#works-list article[data-year="2023"] .mobile-only-break {
+/* 手機版專用換行標記，桌機預設隱藏 */
+.mobile-only-break {
   display: none;
 }
 
+/* 2023 年單曲段落：手機版歌名同行 */
 #works-list article[data-year="2023"] .mobile-song-line {
   white-space: normal;
 }
 
 @media (max-width: 639px) {
-  #works-list article[data-year="2023"] .mobile-only-break {
+  .mobile-only-break {
     display: block;
   }
 
   #works-list article[data-year="2023"] .mobile-song-line {
     white-space: nowrap;
   }
+
+  /* 2025 年專輯曲目，控制成使用者指定的三行 */
+  #works-list .work-album-description {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  #works-list article[data-year="2025"] .mobile-album-line {
+    white-space: nowrap;
+  }
+}
+
+/* 歷年作品年份篩選按鈕 */
+.works-filter {
+  border: 1px solid #d8d2c8;
+  border-radius: 9999px;
+  background: #f7f4ee;
+  color: #232726;
+  flex: 0 0 auto;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.works-filter:hover,
+.works-filter.is-active {
+  border-color: #2b817e;
+  background: #2b817e;
+  color: #fff;
+}
+
+.work-item[hidden] {
+  display: none;
 }
 
