@@ -139,3 +139,40 @@ window.addEventListener('message', function (event) {
     closeScheduleModal();
   }
 });
+
+// 依年份篩選歷年作品
+document.addEventListener('DOMContentLoaded', function () {
+  const filters = document.getElementById('works-filters');
+  const works = document.querySelectorAll('#works-list .work-item');
+  let selectedYear = '2022';
+  function updateWorksVisibility() {
+    works.forEach(function (work) {
+      const matchesYear = selectedYear === 'all' || work.dataset.year === selectedYear;
+      work.hidden = !matchesYear;
+    });
+  }
+  if (!filters || !works.length) return;
+
+  filters.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-filter-year]');
+    if (!button) return;
+
+    selectedYear = button.dataset.filterYear;
+    filters.querySelectorAll('[data-filter-year]').forEach(function (filterButton) {
+      const active = filterButton === button;
+      filterButton.classList.toggle('is-active', active);
+      filterButton.setAttribute('aria-pressed', String(active));
+    });
+
+    updateWorksVisibility();
+  });
+  const defaultButton = filters.querySelector('[data-filter-year="2022"]');
+  if (defaultButton) {
+    filters.querySelectorAll('[data-filter-year]').forEach(function (filterButton) {
+      const active = filterButton === defaultButton;
+      filterButton.classList.toggle('is-active', active);
+      filterButton.setAttribute('aria-pressed', String(active));
+    });
+  }
+  updateWorksVisibility();
+});
