@@ -28,7 +28,19 @@ body {
 }
 
 .site-footer {
-  padding-block: 2rem;
+  padding-block: 2.5rem;
+}
+
+.footer-credit {
+  position: absolute;
+  left: 1.25rem;
+  top: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .footer-credit {
+    left: 2rem;
+  }
 }
 
 .feedback-entry {
@@ -373,6 +385,18 @@ footer .text-muted a[href] {
 
 /* 平板版歷程字級 */
 @media (min-width: 640px) and (max-width: 1023px) {
+  #origins .grid > * {
+    min-width: 0;
+  }
+
+  #origins article p .desktop-keep-line,
+  #origins article p .history-song-line,
+  #origins article p .keep-phrase {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   #origins article h3 {
     font-size: 1.125rem;
     line-height: 1.4;
@@ -384,6 +408,25 @@ footer .text-muted a[href] {
   }
 }
 
+/* 平板版避免長文字撐出頁面 */
+@media (min-width: 640px) and (max-width: 1199px) {
+  html {
+    overflow-x: clip;
+  }
+
+  #origins .grid > * {
+    min-width: 0;
+  }
+
+  #origins article p .desktop-keep-line,
+  #origins article p .history-song-line,
+  #origins article p .keep-phrase {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* 手機版 footer 色塊寬度 */
 @media (max-width: 639px) {
   html {
@@ -391,18 +434,28 @@ footer .text-muted a[href] {
     overflow-x: hidden;
   }
 
-  body {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
 }
 
 @media (min-width: 400px) and (max-width: 639px) {
-  footer {
+  .site-footer {
+    border-top: 0;
+    background: transparent;
+    isolation: isolate;
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
     width: 90.7vw;
-    max-width: none;
-    margin-left: calc(195px - 45.35vw);
+    height: 100%;
+    transform: translateX(-50%);
     box-sizing: border-box;
+    border-top: 1px solid #e2ddd4;
+    background: #f6f4ef;
+    z-index: -1;
+    pointer-events: none;
   }
 }
 
