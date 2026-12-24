@@ -144,7 +144,7 @@ window.addEventListener('message', function (event) {
 document.addEventListener('DOMContentLoaded', function () {
   const filters = document.getElementById('works-filters');
   const works = document.querySelectorAll('#works-list .work-item');
-  let selectedYear = '2022';
+  let selectedYear = '2026';
   function updateWorksVisibility() {
     works.forEach(function (work) {
       const matchesYear = selectedYear === 'all' || work.dataset.year === selectedYear;
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     updateWorksVisibility();
   });
-  const defaultButton = filters.querySelector('[data-filter-year="2022"]');
+  const defaultButton = filters.querySelector('[data-filter-year="2026"]');
   if (defaultButton) {
     filters.querySelectorAll('[data-filter-year]').forEach(function (filterButton) {
       const active = filterButton === defaultButton;
