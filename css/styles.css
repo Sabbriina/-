@@ -22,6 +22,16 @@ body {
   height: auto;
 }
 
+.profile-instagram-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+}
+
+
 .keep-phrase {
   display: inline-block;
   white-space: nowrap;
@@ -121,6 +131,11 @@ body.schedule-page {
 
 .song-mv-link:hover {
   color: #2E7D7B;
+}
+
+/* 頁尾社群連結不顯示底線 */
+footer .text-muted a[href] {
+  text-decoration: none;
 }
 
 /* 手機版作品標題排列 */
