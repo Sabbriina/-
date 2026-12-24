@@ -140,6 +140,28 @@ window.addEventListener('message', function (event) {
   }
 });
 
+// 意見回饋視窗
+document.addEventListener('DOMContentLoaded', function () {
+  const dialog = document.getElementById('feedback-dialog');
+  const open = document.getElementById('feedback-open');
+  const close = document.getElementById('feedback-close');
+  if (!dialog || !open || !close) return;
+
+  open.addEventListener('click', function () {
+    dialog.showModal();
+  });
+  close.addEventListener('click', function () {
+    dialog.close();
+  });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    }
+  });
+});
+
 // 依年份篩選歷年作品
 document.addEventListener('DOMContentLoaded', function () {
   const filters = document.getElementById('works-filters');
