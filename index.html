@@ -41,7 +41,7 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 space-y-20 sm:space-y-24">
+  <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-2 space-y-20 sm:space-y-24">
 
     <section class="space-y-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
@@ -371,6 +371,28 @@
     </section>
 
   </main>
+
+  <div class="feedback-entry">
+    <button type="button" id="feedback-open" class="feedback-button" aria-haspopup="dialog">意見回饋</button>
+  </div>
+
+  <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="feedback-heading">
+      <h2 id="feedback-title" class="font-serif text-2xl font-bold">意見回饋</h2>
+      <button type="button" id="feedback-close" class="feedback-close" aria-label="關閉意見回饋">✕</button>
+    </div>
+    <p class="feedback-description">如果你對網站有任何建議、發現資料有誤，<br>或有想補充的內容，可以私訊下方的 IG 帳號。</p>
+    <div class="feedback-logos">
+      <a class="feedback-instagram" href="https://www.instagram.com/chen_00_.00" target="_blank" rel="noopener noreferrer">
+        <img src="images/instagram-theme.svg" alt="chen_00_.00 的 Instagram" width="32" height="32">
+        <span>chen_00_.00</span>
+      </a>
+      <a class="feedback-instagram" href="https://www.instagram.com/chen_.ph" target="_blank" rel="noopener noreferrer">
+        <img src="images/instagram-theme.svg" alt="chen_.ph 的 Instagram" width="32" height="32">
+        <span>chen_.ph</span>
+      </a>
+    </div>
+  </dialog>
 
   <footer class="site-footer relative border-t border-mist px-5 sm:px-8 bg-paper/50">
     <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm text-muted">
